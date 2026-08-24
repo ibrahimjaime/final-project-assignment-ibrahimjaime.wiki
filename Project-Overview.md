@@ -48,10 +48,9 @@ The system is deployed on a **Raspberry Pi 4 Model B**, leveraging its quad-core
 # Source Code Organization
 TBD: Modify the content below:
 
-Buildroot or Yocto Repository will be hosted at [TBD]
+Buildroot or Yocto Repository will be hosted **here**
 
-ApplicationX code will be hosted in in a repository at [TBD]
-
-We request X additional repositories for application Y and Z.
+Applications code will be hosted **here**
 
 # Schedule Page
+
