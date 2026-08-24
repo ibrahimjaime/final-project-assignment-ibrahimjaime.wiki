@@ -19,6 +19,10 @@ While the system is logging, telemetry data is temporarily held in RAM and writt
 
 The system is deployed on a **Raspberry Pi 4 Model B**, leveraging its quad-core ARM Cortex-A72 processor and native USB controllers to handle high-frequency, 100 Hz data streams without performance degradation. All processing, RAM buffering, and database persistence occur locally on the single-board computer using a high-endurance MicroSD card for the embedded SQLite database. All deployment hardware is sourced independently, requiring zero external dependencies or university department equipment.
 
+# Target Build System
+
+The target build system for the project is Yocto. https://www.yoctoproject.org/
+
 # Open Source Projects Used
 
 * SQLite Embedded Database Engine (libsqlite3):The core data persistence engine utilized in this project is the open-source SQLite library. This project integrates the native C interface development package (libsqlite3-dev) directly into the Raspberry Pi application runtime. SQLite provides a self-contained, serverless, and transactional SQL database engine that manages data directly inside a unified binary file on the target file system. This allows the system to remain self-contained without requiring heavy external DBMS server installations. For cross-compilation or package automation details, technical references are sourced from the official [SQLite Documentation Portal](https://www.sqlite.org/docs.html).
