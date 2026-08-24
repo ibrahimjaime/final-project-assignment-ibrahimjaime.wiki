@@ -13,7 +13,7 @@ When the system is in the active logging state, the buffered telemetry is writte
 
 While the system is logging, telemetry data is temporarily held in RAM and written to the SQLite database on the SD card in periodic batches using SQL transactions. When you trigger the STOP command, the program immediately forces a final flush of any leftover data from RAM to the disk, closes the database safely, and enters an idle state. This batched approach drastically reduces disk writes, preventing performance bottlenecks and protecting the SD card from wear.
 
-`Block diagram`
+<img width="751" height="352" alt="Diagrama sin título drawio" src="https://github.com/user-attachments/assets/e40d1224-59bc-4ea8-84dd-4f7a8da6146a" />
 
 # Hardware Platform
 
