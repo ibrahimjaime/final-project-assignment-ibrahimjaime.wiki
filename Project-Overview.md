@@ -53,4 +53,4 @@ Buildroot or Yocto Repository will be hosted **here**
 Applications code will be hosted **here**
 
 # Schedule Page
-
+[schedule](https://github.com/users/ibrahimjaime/projects/4)
