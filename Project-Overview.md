@@ -49,6 +49,9 @@ The target build system for the project is Yocto. https://www.yoctoproject.org/
 
 * Atomicity and Flash Memory Write Optimization: Implementing explicit memory transaction batching (BEGIN TRANSACTION and COMMIT) to prevent physical storage wear is a specialized concept not explored in the standard coursework. This requires engineering a volatile memory buffer in C to pool multiple records, safely minimizing disk I/O bottlenecks and write amplification artifacts on the Raspberry Pi’s MicroSD card.
 
+# Shared Material
+This section does not apply to this project.
+
 # Source Code Organization
 TBD: Modify the content below:
 
