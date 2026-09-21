@@ -29,6 +29,8 @@ The target build system for the project is Yocto. https://www.yoctoproject.org/
 
 * cJSON / json-c Parsing Library:To efficiently ingest and parse the high-frequency telemetry structures arriving from the USB host interface, the lightweight cJSON library is integrated into the workspace. This library provides a minimal footprint, fast ANSI-C compliant string parser perfectly suited for embedded platforms running constraints-sensitive I/O. It abstracts string slicing tasks into structured object lookups, ensuring that incoming payload extractions complete safely within the strict 10ms deadline. https://github.com/DaveGamble/cJSON
 
+* libserialport (Cross-Platform Serial Communication Library): To interface with the hardware endpoint delivering telemetry data, this project integrates the open-source libserialport. libserialport provides a portable C interface for configuring baud rates, data bits, parity, and stop bits, and supports blocking reads with configurable timeouts to reliably capture continuous 10ms hardware bursts. This abstraction simplifies serial port management while remaining suitable for embedded, resource-constrained platforms. Reference: [libserialport Documentation](https://sigrok.org/wiki/Libserialport).
+
 # Previously Discussed Content
 
 * Multithreaded Server Architectural Framework (aesdsocket):This project heavily leverages the core software paradigms and concurrent execution models developed during the aesdsocket implementation assignments. The architectural partitioning of multi-threading tasks via POSIX Threads (pthreads), absolute thread synchronization using Mutexes (pthread_mutex_t), and orderly process termination handling via POSIX signals (SIGINT and SIGTERM) serve as the direct foundation for this system's runtime engine.
@@ -40,8 +42,6 @@ The target build system for the project is Yocto. https://www.yoctoproject.org/
 ## Items Discussed in Class but Not Included in Previous Assignments:
 
 * Advanced IPC via Custom POSIX Signals: While standard system signals (SIGINT, SIGTERM) were utilized for graceful daemon termination in previous assignments, this project implements user-driven asynchronous state management. By mapping SIGUSR1 and SIGUSR2 to custom signal handlers, the application dynamically toggles the logging state machine between active processing and low-overhead idle states without stopping the background process.
-
-* Low-Level Serial Hardware Interfacing (termios): Rather than reading from standard network sockets, this project implements direct asynchronous space reading from hardware endpoints using the Linux termios API. This involves configuring custom baud rates, data bits, parity checking, and non-blocking timeout parameters (VMIN and VTIME) to reliably ingest continuous 10ms hardware bursts.
 
 ## Items Not Yet Discussed in Class:
 
