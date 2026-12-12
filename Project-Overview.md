@@ -37,6 +37,9 @@ flowchart LR
 
 The system is deployed on a **Raspberry Pi 4 Model B**, leveraging its quad-core ARM Cortex-A72 processor and native USB controllers to handle high-frequency telemetry streams. All processing, RAM buffering, and database persistence occur locally on the single-board computer using a high-endurance MicroSD card for the embedded SQLite database. The telemetry source connects as a USB serial device (`/dev/ttyACM0` by default, 115200 baud, 8N1). All deployment hardware is sourced independently, requiring zero external dependencies.
 
+## Setup
+<img width="960" height="1005" alt="mejor" src="https://github.com/user-attachments/assets/e6a369de-3a0b-4868-8aa7-0e5f00ebfe27" />
+
 # Target Build System
 
 The target build system for the project is Yocto. https://www.yoctoproject.org/
