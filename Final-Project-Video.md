@@ -1,7 +1,7 @@
 <html>
 <body>
 <!--StartFragment--><html><head></head><body><h1>Video Demo - Ibrahim</h1>
-<p><strong>Video:</strong> PASTE_PUBLIC_LINK_HERE</p>
+<p><strong>Video:</strong> <a href="https://drive.google.com/file/d/1ScrUrDUqJ12X5YOJbMps7PbZQ_RgEaVR/view?usp=sharing">Google Drive Link</a></p>
 <p>My contribution: the data logger application and the Yocto platform that runs it on the Raspberry Pi 4.</p>
 <h2>Outline</h2>
 <ol>
