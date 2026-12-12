@@ -13,7 +13,25 @@ When the system is in the active logging state, the buffered telemetry is writte
  
 While the system is logging, telemetry data is temporarily held in RAM and written to the SQLite database on the SD card using SQL transactions, by default every 900 samples (about 9 seconds at 100 Hz, configurable with `-n`). A STOP command or a clean shutdown forces a final flush of any leftover data. This batched approach drastically reduces disk writes, preventing performance bottlenecks and protecting the SD card from wear. The trade-off is that samples not yet committed are lost if power is cut.
 
-<img width="751" height="352" alt="Diagrama sin título drawio" src="https://github.com/user-attachments/assets/e40d1224-59bc-4ea8-84dd-4f7a8da6146a" />
+```mermaid
+flowchart LR
+  DEV["<b>Acquisition device</b><br/>Attitude, speed, position<br/>100 Hz (design rate)"]
+  USER["<b>Terminal / init script</b>"]
+  subgraph PI["Raspberry Pi 4"]
+    subgraph APP["data-logger daemon (user space)"]
+      READER["<b>Reader thread</b><br/>reads and parses JSON"]
+      RING[("<b>RAM ring buffer</b><br/>1000 records, drops oldest")]
+      WRITER["<b>Writer thread</b><br/>batches of 900"]
+      MAIN["<b>Main thread</b><br/>signal handling"]
+    end
+    DB[("<b>SQLite database</b><br/>on MicroSD")]
+  end
+  DEV -- "USB serial, JSON lines" --> READER
+  READER --> RING --> WRITER
+  WRITER -- "one transaction per batch" --> DB
+  USER -- "SIGUSR1 START<br/>SIGUSR2 STOP<br/>SIGTERM exit" --> MAIN
+  MAIN -- "START / STOP / EXIT" --> WRITER
+```
 
 # Hardware Platform
 
